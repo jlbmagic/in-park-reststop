@@ -71,7 +71,9 @@ export default function Page() {
               <div className="spec-key">Access</div>
               <p className="spec-val">
                 Return time, issued in-app
-                <em>batched arrivals; tier follows each land&rsquo;s crowd load</em>
+                <em>
+                  batched arrivals; tier follows each land&rsquo;s crowd load
+                </em>
               </p>
             </div>
             <div className="spec-row">
@@ -79,14 +81,18 @@ export default function Page() {
               <p className="spec-val">
                 Lounge seating, fast-charge power at every table, simple
                 refreshments
-                <em>high-wattage charging only, so the phone is not the clock</em>
+                <em>
+                  high-wattage charging only, so the phone is not the clock
+                </em>
               </p>
             </div>
             <div className="spec-row">
               <div className="spec-key">Staffing</div>
               <p className="spec-val">
                 Custodial, guest relations, refreshment attendant
-                <em>all in Darkmoor costume; the largest recurring cost line</em>
+                <em>
+                  all in Darkmoor costume; the largest recurring cost line
+                </em>
               </p>
             </div>
             <div className="spec-row">
@@ -119,9 +125,7 @@ export default function Page() {
               height={886}
             />
           </div>
-          <p className="caption">
-            Concept art. Not for external distribution.
-          </p>
+          <p className="caption">Concept art. Not for external distribution.</p>
         </div>
       </section>
 
@@ -194,24 +198,24 @@ export default function Page() {
           <p className="eyebrow">The reference</p>
           <h2>Bride of Frankenstein, 1935</h2>
           <p className="lede">
-            The Monster, hunted and exhausted, follows the sound of a violin to a
-            cottage in the woods. A blind hermit takes him in, gives him bread
+            The Monster, hunted and exhausted, follows the sound of a violin to
+            a cottage in the woods. A blind hermit takes him in, gives him bread
             and wine, builds up the fire, and plays. It is the only scene in the
             film where he is at peace.
           </p>
           <p>
-            That is not a thematic parallel &mdash; it is the same transaction. A
-            guest who has been walking all day is given a chair, warmth,
+            That is not a thematic parallel &mdash; it is the same transaction.
+            A guest who has been walking all day is given a chair, warmth,
             something to eat and drink, and quiet. And the hermit&rsquo;s
-            blindness carries the part that is otherwise hard to name: in a theme
-            park you are continuously being looked at, photographed, and
+            blindness carries the part that is otherwise hard to name: in a
+            theme park you are continuously being looked at, photographed, and
             performing enjoyment for your family.{" "}
             <strong>Here, nothing is expected of you.</strong>
           </p>
           <p>
             It also supplies the sound floor. The violin is diegetic, it is
-            period-correct, and it gives us a reason for soft acoustic music in a
-            room where a generic ambient track would feel like a spa.
+            period-correct, and it gives us a reason for soft acoustic music in
+            a room where a generic ambient track would feel like a spa.
           </p>
         </div>
       </section>
@@ -228,11 +232,11 @@ export default function Page() {
               <h3>Process</h3>
               <p>
                 Arrival on a return time, with the rest window carried on the
-                ticket &mdash; but no visible countdown, because watching a clock
-                is the opposite of resting. One soft notification near the end.
-                Batched arrivals let the room itself signal departure: the light
-                cycle completing, a distant horn from the village. Nobody is
-                singled out. Entry and exit are separate, so arriving and
+                ticket &mdash; but no visible countdown, because watching a
+                clock is the opposite of resting. One soft notification near the
+                end. Batched arrivals let the room itself signal departure: the
+                light cycle completing, a distant horn from the village. Nobody
+                is singled out. Entry and exit are separate, so arriving and
                 departing guests never cross.
               </p>
             </div>
@@ -242,10 +246,10 @@ export default function Page() {
               <p>
                 An in-costume attendant serves simple refreshments. Guest
                 Relations occupies a sealed alcove off the entry path &mdash;
-                inside the threshold, outside the room. Ticket and account issues
-                get resolved on the way in, capturing a guest need that currently
-                sends people to a second line in the sun, and keeping the
-                hardest conversations in the park out of the quiet.
+                inside the threshold, outside the room. Ticket and account
+                issues get resolved on the way in, capturing a guest need that
+                currently sends people to a second line in the sun, and keeping
+                the hardest conversations in the park out of the quiet.
               </p>
             </div>
             <div>
@@ -317,12 +321,12 @@ export default function Page() {
             </div>
           </div>
 
-          <p className="caption">
+          {/* <p className="caption">
             Roughly a third of the stones carry no instruction at all, so the set
             reads as a churchyard rather than as a wall of rules. Anything
             legally load-bearing &mdash; capacity, accessibility, allergens,
             return-time policy &mdash; stays on plain signage in normal type.
-          </p>
+          </p> */}
         </div>
       </section>
 
