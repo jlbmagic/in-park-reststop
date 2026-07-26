@@ -1,0 +1,567 @@
+/* ---------------------------------------------------------------
+   The Hermit's Cabin — concept pitch site
+   Palette pulled from the Dark Universe concept art:
+   cold blue churchyard mist against warm lamplight.
+   The page runs cold -> warm -> cold, mirroring the guest walk
+   from the lychgate, through the hearth room, and back out.
+   --------------------------------------------------------------- */
+
+:root {
+  --ink: #0e1216;
+  --slate: #1c242a;
+  --stone: #2c363d;
+  --hearth: #241a12;
+  --hearth-deep: #1a120c;
+
+  --fog: #a9b6bf;
+  --mist: #d4dce1;
+  --parchment: #ece3d1;
+  --parchment-ink: #2a2318;
+
+  --ember: #d98b3a;
+  --flame: #f2c577;
+  --moss: #6a7a67;
+
+  --rule: rgba(169, 182, 191, 0.18);
+  --rule-warm: rgba(217, 139, 58, 0.24);
+
+  --measure: 1080px;
+  --narrow: 720px;
+
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --gothic: "UnifrakturMaguntia", "Cinzel", Georgia, serif;
+  --body: "EB Garamond", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--mist);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--flame);
+}
+
+/* ---------- layout primitives ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.wrap-narrow {
+  width: 100%;
+  max-width: var(--narrow);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.band {
+  padding: 108px 0;
+  position: relative;
+}
+
+.band-cold {
+  background: var(--slate);
+}
+
+.band-cool {
+  background: linear-gradient(180deg, var(--slate) 0%, var(--stone) 100%);
+}
+
+.band-warming {
+  background: linear-gradient(180deg, var(--stone) 0%, var(--hearth) 100%);
+}
+
+.band-warm {
+  background: var(--hearth);
+  color: #efe0cb;
+}
+
+.band-cooling {
+  background: linear-gradient(180deg, var(--hearth) 0%, var(--slate) 100%);
+}
+
+.band-paper {
+  background: var(--parchment);
+  color: var(--parchment-ink);
+}
+
+.band-dark {
+  background: var(--ink);
+}
+
+/* ---------- type ---------- */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin: 0 0 22px;
+}
+
+.band-paper .eyebrow {
+  color: #8a6a2f;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h3 {
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 20px;
+  max-width: 68ch;
+}
+
+.lede {
+  font-size: 23px;
+  line-height: 1.58;
+  color: var(--fog);
+}
+
+.band-warm .lede {
+  color: #d5c3a9;
+}
+
+.band-paper .lede {
+  color: #4a4030;
+}
+
+strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.band-paper strong {
+  color: #17130c;
+}
+
+.band-warm strong {
+  color: var(--flame);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 60% 44% at 50% 78%,
+      rgba(217, 139, 58, 0.2) 0%,
+      rgba(217, 139, 58, 0) 70%
+    ),
+    linear-gradient(180deg, #070a0c 0%, #131b21 46%, #1c242a 100%);
+}
+
+.hero-fog {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 42%;
+  background: linear-gradient(
+    180deg,
+    rgba(169, 182, 191, 0) 0%,
+    rgba(169, 182, 191, 0.13) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 260px;
+  height: 130px;
+  margin-left: -130px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(242, 197, 119, 0.42) 0%,
+    rgba(217, 139, 58, 0) 72%
+  );
+  filter: blur(6px);
+  animation: flicker 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  61% {
+    opacity: 0.7;
+    transform: scale(0.97);
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+}
+
+.hero-park {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--fog);
+  margin: 0 0 34px;
+}
+
+.wordmark {
+  font-family: var(--gothic);
+  font-size: clamp(50px, 9vw, 108px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0 0 26px;
+  color: var(--flame);
+  text-shadow: 0 0 46px rgba(217, 139, 58, 0.34);
+}
+
+.hero-sub {
+  font-family: var(--display);
+  font-size: clamp(14px, 1.7vw, 18px);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--mist);
+  margin: 0 auto 40px;
+}
+
+.hero-thesis {
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--fog);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- spec table ---------- */
+
+.spec {
+  border-top: 1px solid var(--rule);
+  margin-top: 40px;
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.spec-key {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.spec-val {
+  margin: 0;
+  max-width: none;
+}
+
+.spec-val em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--fog);
+  display: block;
+  margin-top: 4px;
+}
+
+/* ---------- the walk (numbered sequence) ---------- */
+
+.walk {
+  margin-top: 56px;
+  border-left: 1px solid var(--rule-warm);
+}
+
+.step {
+  padding: 0 0 46px 34px;
+  position: relative;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+.step-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.step p {
+  margin-bottom: 0;
+}
+
+/* ---------- three-column pillars ---------- */
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+  margin-top: 52px;
+}
+
+.col-rule {
+  height: 1px;
+  background: var(--rule-warm);
+  margin-bottom: 20px;
+}
+
+.cols p {
+  font-size: 17px;
+  margin-bottom: 0;
+}
+
+/* ---------- churchyard / epitaph stones ---------- */
+
+.churchyard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  margin-top: 52px;
+  align-items: end;
+}
+
+.stone {
+  background: linear-gradient(180deg, #4c545a 0%, #333c42 100%);
+  border-radius: 100px 100px 6px 6px;
+  padding: 46px 22px 30px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 13px;
+  line-height: 1.72;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #c8d0d5;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.34);
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stone-tilt-a {
+  transform: rotate(-1.1deg);
+}
+
+.stone-tilt-b {
+  transform: rotate(0.8deg);
+}
+
+.stone-tilt-c {
+  transform: rotate(-0.5deg);
+}
+
+/* ---------- research (paper section) ---------- */
+
+.findings {
+  margin-top: 48px;
+  display: grid;
+  gap: 34px;
+}
+
+.finding {
+  border-top: 1px solid rgba(42, 35, 24, 0.22);
+  padding-top: 20px;
+}
+
+.finding h3 {
+  color: #17130c;
+}
+
+.finding p {
+  margin-bottom: 0;
+  color: #40382a;
+}
+
+.source {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #7a6b4e;
+  display: block;
+  margin-top: 10px;
+}
+
+/* ---------- concept art ---------- */
+
+.plate {
+  margin-top: 52px;
+  border: 1px solid var(--rule);
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.caption {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  color: var(--fog);
+  margin: 16px 0 0;
+  max-width: none;
+}
+
+/* ---------- ask / footer ---------- */
+
+.ask-list {
+  list-style: none;
+  padding: 0;
+  margin: 44px 0 0;
+  counter-reset: ask;
+}
+
+.ask-list li {
+  counter-increment: ask;
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 20px 52px;
+  position: relative;
+  max-width: 68ch;
+}
+
+.ask-list li::before {
+  content: counter(ask, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ember);
+}
+
+.foot {
+  padding: 44px 0 64px;
+  background: var(--ink);
+  border-top: 1px solid var(--rule);
+}
+
+.foot p {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #5f6d76;
+  margin: 0;
+  max-width: none;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 820px) {
+  body {
+    font-size: 18px;
+  }
+  .band {
+    padding: 74px 0;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .lede {
+    font-size: 20px;
+  }
+}
+
+/* ---------- accessibility ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-glow {
+    animation: none;
+  }
+  .stone {
+    transform: none;
+  }
+}
